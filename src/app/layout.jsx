@@ -1,9 +1,6 @@
-import { Onest } from 'next/font/google';
 import './globals.css';
 import { createClient } from '@/lib/supabase/server';
 import Header from '@/components/Header';
-
-const onest = Onest({ subsets: ['cyrillic', 'latin'], weight: ['400', '500', '700'] });
 
 export const metadata = {
   title: 'Amanat.care — проверенные сиделки и медсёстры',
@@ -26,7 +23,18 @@ export default async function RootLayout({ children }) {
 
   return (
     <html lang="ru">
-      <body className={`${onest.className} min-h-screen flex flex-col`}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
+      </head>
+      <body
+        className="min-h-screen flex flex-col"
+        style={{ fontFamily: "'Onest', system-ui, sans-serif" }}
+      >
         <Header user={user} role={role} />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-[#d3e2df] py-6 px-4 text-center text-xs text-[#58727a]">
