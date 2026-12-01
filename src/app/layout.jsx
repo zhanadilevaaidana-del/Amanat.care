@@ -1,6 +1,7 @@
 import './globals.css';
 import { createClient } from '@/lib/supabase/server';
 import Header from '@/components/Header';
+import AiChat from '@/components/AiChat';
 
 export const metadata = {
   title: 'Amanat.care — проверенные сиделки и медсёстры',
@@ -40,6 +41,7 @@ export default async function RootLayout({ children }) {
         <footer className="border-t border-[#d3e2df] py-6 px-4 text-center text-xs text-[#58727a]">
           © Amanat.care. Платформа проверки и подбора специалистов по уходу. Не заменяет экстренную медицинскую помощь.
         </footer>
+        <AiChat />
       </body>
     </html>
   );
