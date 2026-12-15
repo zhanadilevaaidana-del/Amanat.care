@@ -10,17 +10,14 @@ export const CONTACTS = {
   address: 'Алматы, Толе би 59',
 };
 
-export const TEAM_PHOTO_PLACEHOLDERS = [
-  '/team/placeholder-1.svg',
-  '/team/placeholder-2.svg',
-  '/team/placeholder-3.svg',
+export const TEAM_PHOTOS = [
+  '/team/aigerim.png',
+  '/team/aidana.png',
+  '/team/alina.png',
 ];
 
 export const GALLERY_IMAGES = [
-  '/gallery/placeholder-1.svg',
-  '/gallery/placeholder-2.svg',
-  '/gallery/placeholder-3.svg',
-  '/gallery/placeholder-4.svg',
-  '/gallery/placeholder-5.svg',
-  '/gallery/placeholder-6.svg',
+  '/gallery/1.png',
+  '/gallery/2.png',
+  '/gallery/3.png',
 ];

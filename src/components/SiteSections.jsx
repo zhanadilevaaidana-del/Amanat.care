@@ -1,13 +1,14 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import Image from 'next/image';
 import { useI18n } from './I18nProvider';
 import {
   CONTACTS,
   GALLERY_IMAGES,
   PITCH_URL,
   SALES_URL,
-  TEAM_PHOTO_PLACEHOLDERS,
+  TEAM_PHOTOS,
   VIDEO_URL,
 } from '@/lib/config';
 
@@ -55,11 +56,15 @@ export default function SiteSections() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {text.teamMembers.map((member, index) => (
             <article key={member.name} className="bg-white border border-[#d3e2df] rounded-2xl p-5 text-center">
-              <img
-                src={TEAM_PHOTO_PLACEHOLDERS[index]}
-                alt=""
-                className="w-full aspect-[4/3] object-cover rounded-xl mb-4 bg-[#e1efec]"
-              />
+              <div className="relative w-full aspect-[4/3] rounded-xl mb-4 overflow-hidden bg-[#e1efec]">
+                <Image
+                  src={TEAM_PHOTOS[index]}
+                  alt={member.name}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 33vw"
+                  className="object-cover"
+                />
+              </div>
               <h3 className="font-bold">{member.name}</h3>
               <p className="text-sm text-[#1f7a6d] font-medium mt-1">{member.role}</p>
               <p className="text-sm text-[#58727a] mt-3 leading-relaxed">{member.bio}</p>
@@ -128,7 +133,7 @@ export default function SiteSections() {
 
       <section id="gallery" className="py-12 border-t border-[#d3e2df] scroll-mt-24">
         <h2 className="text-2xl font-bold mb-6">{text.galleryTitle}</h2>
-        <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
           {GALLERY_IMAGES.map((src, index) => (
             <button
               key={src}
@@ -137,7 +142,15 @@ export default function SiteSections() {
               className="block w-full rounded-xl overflow-hidden border border-[#d3e2df] bg-white cursor-pointer"
               aria-label={`${text.galleryTitle} ${index + 1}`}
             >
-              <img src={src} alt="" loading="lazy" className="w-full aspect-[4/3] object-cover" />
+              <span className="relative block w-full aspect-[4/3]">
+                <Image
+                  src={src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 640px) 100vw, (max-width: 768px) 50vw, 33vw"
+                  className="object-cover"
+                />
+              </span>
             </button>
           ))}
         </div>
@@ -168,11 +181,15 @@ export default function SiteSections() {
           >
             ‹
           </button>
-          <img
-            src={GALLERY_IMAGES[lightboxIndex]}
-            alt=""
-            className="max-w-[calc(100%-7rem)] max-h-[85vh] object-contain rounded-xl"
-          />
+          <div className="relative w-[calc(100%-7rem)] h-[85vh]">
+            <Image
+              src={GALLERY_IMAGES[lightboxIndex]}
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-contain"
+            />
+          </div>
           <button
             type="button"
             onClick={() => setLightboxIndex((lightboxIndex + 1) % GALLERY_IMAGES.length)}
