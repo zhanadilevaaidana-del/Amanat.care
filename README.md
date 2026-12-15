@@ -14,6 +14,7 @@
    ```
    NEXT_PUBLIC_SUPABASE_URL=ваш_url
    NEXT_PUBLIC_SUPABASE_ANON_KEY=ваш_ключ
+   NEXT_PUBLIC_YM_ID=115109924
    ```
 3. Откройте терминал в папке проекта и выполните:
    ```bash
@@ -30,5 +31,5 @@
 ## Шаг 4. Публикация в интернет (Vercel)
 1. Загрузите папку проекта в репозиторий на GitHub.
 2. Зайдите на https://vercel.com, нажмите **Add New Project** и выберите ваш репозиторий.
-3. В разделе **Environment Variables** добавьте `NEXT_PUBLIC_SUPABASE_URL` и `NEXT_PUBLIC_SUPABASE_ANON_KEY`.
+3. В разделе **Environment Variables** добавьте `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY` и `NEXT_PUBLIC_YM_ID` со значением `115109924`.
 4. Нажмите **Deploy** — через 1–2 минуты сайт получит публичную ссылку, которую можно отправлять медсёстрам и семьям.

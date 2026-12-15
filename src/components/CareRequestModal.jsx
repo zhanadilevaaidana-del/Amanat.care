@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { reachGoal } from './YandexMetrika';
 
 export default function CareRequestModal({ isOpen, onClose, specialist = null, currentUser = null }) {
   const [contactName, setContactName] = useState('');
@@ -46,6 +47,7 @@ export default function CareRequestModal({ isOpen, onClose, specialist = null, c
       setError('Не удалось отправить заявку. Попробуйте ещё раз.');
       return;
     }
+    reachGoal('form_submit');
     setSent(true);
   }
 
