@@ -3,8 +3,11 @@
 import { useState, Suspense } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
+import { useI18n } from '@/components/I18nProvider';
 
 function LoginForm() {
+  const { dictionary, locale } = useI18n();
+  const text = dictionary.login;
   const searchParams = useSearchParams();
   const initialRole = searchParams.get('role') === 'specialist' ? 'specialist' : 'family';
 
@@ -57,7 +60,7 @@ function LoginForm() {
 
     setLoading(false);
     if (verifyError) {
-      setError('Неверный или истёкший код. Проверьте почту.');
+      setError(text.invalidCode);
       return;
     }
 
@@ -68,18 +71,18 @@ function LoginForm() {
       .single();
 
     const actualRole = profile?.role || role;
-    if (actualRole === 'admin') router.push('/admin');
-    else if (actualRole === 'specialist') router.push('/dashboard/specialist');
-    else router.push('/dashboard/family');
+    if (actualRole === 'admin') router.push(`/${locale}/admin`);
+    else if (actualRole === 'specialist') router.push(`/${locale}/dashboard/specialist`);
+    else router.push(`/${locale}/dashboard/family`);
     router.refresh();
   }
 
   return (
     <div className="max-w-md mx-auto my-12 px-4">
       <div className="bg-white border border-[#d3e2df] rounded-2xl p-6 shadow-xs">
-        <h1 className="text-2xl font-bold mb-2">Вход в Amanat.care</h1>
+        <h1 className="text-2xl font-bold mb-2">{text.title}</h1>
         <p className="text-sm text-[#58727a] mb-5">
-          Отправим код подтверждения на почту — регистрация займёт минуту.
+          {text.intro}
         </p>
 
         {step === 'email' ? (
@@ -92,7 +95,7 @@ function LoginForm() {
                   role === 'family' ? 'bg-[#1f7a6d] text-white' : 'text-[#58727a]'
                 }`}
               >
-                Ищу уход (Семья)
+                {text.family}
               </button>
               <button
                 type="button"
@@ -101,23 +104,23 @@ function LoginForm() {
                   role === 'specialist' ? 'bg-[#1f7a6d] text-white' : 'text-[#58727a]'
                 }`}
               >
-                Я специалист
+                {text.specialist}
               </button>
             </div>
 
             <div>
-              <label className="block text-sm text-[#58727a] mb-1">Имя и фамилия</label>
+              <label className="block text-sm text-[#58727a] mb-1">{text.name}</label>
               <input
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                placeholder="Айгуль Серикова"
+                placeholder={text.namePlaceholder}
                 className="w-full border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3.5 py-2.5"
               />
             </div>
 
             <div>
-              <label className="block text-sm text-[#58727a] mb-1">Телефон (WhatsApp)</label>
+              <label className="block text-sm text-[#58727a] mb-1">{text.phone}</label>
               <input
                 required
                 type="tel"
@@ -146,13 +149,13 @@ function LoginForm() {
               disabled={loading}
               className="w-full py-3 rounded-full bg-[#1f7a6d] hover:bg-[#16594f] text-white font-medium transition cursor-pointer"
             >
-              {loading ? 'Отправляем код...' : 'Получить код на Email'}
+              {loading ? text.sendingCode : text.sendCode}
             </button>
           </form>
         ) : (
           <form onSubmit={verifyCode} className="space-y-4">
             <p className="text-sm text-[#12313a]">
-              Мы отправили код на <b>{email}</b>. Введите его ниже:
+              {text.sentCode} <b>{email}</b>. {text.enterCode}
             </p>
             <input
               required
@@ -166,7 +169,7 @@ function LoginForm() {
               disabled={loading}
               className="w-full py-3 rounded-full bg-[#1f7a6d] hover:bg-[#16594f] text-white font-medium cursor-pointer"
             >
-              {loading ? 'Проверяем...' : 'Подтвердить и войти'}
+              {loading ? text.verifying : text.verify}
             </button>
           </form>
         )}
@@ -176,8 +179,9 @@ function LoginForm() {
 }
 
 export default function LoginPage() {
+  const { dictionary } = useI18n();
   return (
-    <Suspense fallback={<div className="p-8 text-center">Загрузка...</div>}>
+    <Suspense fallback={<div className="p-8 text-center">{dictionary.common.loading}</div>}>
       <LoginForm />
     </Suspense>
   );

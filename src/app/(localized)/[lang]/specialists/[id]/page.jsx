@@ -1,9 +1,13 @@
 import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
+import { getDictionary, isLocale } from '@/lib/i18n';
 
 export default async function SpecialistProfilePage({ params }) {
-  const { id } = await params;
+  const { id, lang } = await params;
+  if (!isLocale(lang)) notFound();
+  const dictionary = getDictionary(lang);
+  const text = dictionary.profile;
   const supabase = await createClient();
 
   const { data: specialist } = await supabase
@@ -26,8 +30,8 @@ export default async function SpecialistProfilePage({ params }) {
 
   return (
     <div className="max-w-3xl mx-auto px-4 py-8 space-y-6">
-      <Link href="/" className="text-sm text-[#1f7a6d] hover:underline">
-        ← Назад в каталог
+      <Link href={`/${lang}`} className="text-sm text-[#1f7a6d] hover:underline">
+        {text.back}
       </Link>
 
       <div className="bg-white border border-[#d3e2df] rounded-2xl p-6 space-y-5">
@@ -35,15 +39,15 @@ export default async function SpecialistProfilePage({ params }) {
           <div>
             <h1 className="text-2xl font-bold">{specialist.profiles?.full_name}</h1>
             <p className="text-sm text-[#58727a]">
-              {specialist.specialty} · {specialist.city} · опыт {specialist.experience_years} лет
+              {dictionary.common.specialties[specialist.specialty] || specialist.specialty} · {dictionary.common.cities[specialist.city] || specialist.city} · {text.experience} {specialist.experience_years} {text.experienceUnit}
             </p>
           </div>
           <div className="text-right">
             <div className="text-2xl font-bold text-[#1f7a6d]">
-              {specialist.hourly_rate.toLocaleString('ru-RU')} ₸/час
+              {specialist.hourly_rate.toLocaleString(lang === 'kz' ? 'kk-KZ' : lang === 'en' ? 'en-US' : 'ru-RU')} {text.hour}
             </div>
             <div className="text-sm">
-              <span className="text-[#e8a317]">★</span> {Number(specialist.rating_avg).toFixed(1)} ({specialist.reviews_count} отзывов)
+              <span className="text-[#e8a317]">★</span> {Number(specialist.rating_avg).toFixed(1)} ({specialist.reviews_count} {text.reviews})
             </div>
           </div>
         </div>
@@ -59,26 +63,26 @@ export default async function SpecialistProfilePage({ params }) {
         </div>
 
         <div className="border-t border-[#d3e2df] pt-4">
-          <h2 className="font-bold mb-2">Что проверил администратор Amanat.care</h2>
+          <h2 className="font-bold mb-2">{text.verifiedBy}</h2>
           <ul className="space-y-1.5 text-sm">
-            {badges.id_card && <li className="text-[#1f7a6d]">✓ Удостоверение личности</li>}
-            {badges.diploma && <li className="text-[#1f7a6d]">✓ Диплом и медицинские сертификаты</li>}
-            {badges.criminal_record && <li className="text-[#1f7a6d]">✓ Справка об отсутствии судимости</li>}
-            {badges.references && <li className="text-[#1f7a6d]">✓ Рекомендации с прошлых мест работы</li>}
+            {badges.id_card && <li className="text-[#1f7a6d]">✓ {text.idCard}</li>}
+            {badges.diploma && <li className="text-[#1f7a6d]">✓ {text.diploma}</li>}
+            {badges.criminal_record && <li className="text-[#1f7a6d]">✓ {text.criminalRecord}</li>}
+            {badges.references && <li className="text-[#1f7a6d]">✓ {text.references}</li>}
           </ul>
         </div>
       </div>
 
       <div className="bg-white border border-[#d3e2df] rounded-2xl p-6 space-y-4">
-        <h2 className="text-xl font-bold">Отзывы семей ({reviews?.length || 0})</h2>
+        <h2 className="text-xl font-bold">{text.familyReviews} ({reviews?.length || 0})</h2>
         {!reviews?.length ? (
-          <p className="text-sm text-[#58727a]">Пока нет опубликованных отзывов.</p>
+          <p className="text-sm text-[#58727a]">{text.noReviews}</p>
         ) : (
           <div className="space-y-3">
             {reviews.map((rev) => (
               <div key={rev.id} className="bg-[#f3f7f6] rounded-xl p-4 text-sm space-y-1">
                 <div className="flex justify-between">
-                  <b>{rev.profiles?.full_name || 'Семья'}</b>
+                  <b>{rev.profiles?.full_name || text.family}</b>
                   <span className="text-[#e8a317]">{'★'.repeat(rev.rating)}</span>
                 </div>
                 <p>{rev.comment}</p>

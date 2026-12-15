@@ -2,14 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
-
-const DOC_LABELS = {
-  id_card: 'Удостоверение личности',
-  diploma: 'Диплом / медицинский сертификат',
-  criminal_record: 'Справка об отсутствии судимости',
-};
+import { useI18n } from '@/components/I18nProvider';
 
 export default function SpecialistDashboard() {
+  const { dictionary } = useI18n();
+  const text = dictionary.specialistDashboard;
   const supabase = createClient();
 
   const [userId, setUserId] = useState(null);
@@ -90,7 +87,7 @@ export default function SpecialistDashboard() {
     });
 
     setSaving(false);
-    setMessage(error ? 'Ошибка сохранения анкеты.' : 'Анкета сохранена и отправлена на проверку.');
+    setMessage(error ? text.saveError : text.saved);
     loadAll();
   }
 
@@ -108,7 +105,7 @@ export default function SpecialistDashboard() {
 
     if (uploadError) {
       setUploadingType('');
-      setMessage('Не удалось загрузить файл.');
+      setMessage(text.uploadError);
       return;
     }
 
@@ -120,14 +117,14 @@ export default function SpecialistDashboard() {
     });
 
     setUploadingType('');
-    setMessage(`Документ «${DOC_LABELS[docType]}» загружен.`);
+    setMessage(text.uploaded.replace('{label}', text.documentLabels[docType]));
     loadAll();
   }
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-8 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-2xl font-bold">Кабинет специалиста</h1>
+        <h1 className="text-2xl font-bold">{text.title}</h1>
         <span
           className={`px-4 py-1.5 rounded-full text-sm font-medium ${
             status === 'approved'
@@ -137,15 +134,15 @@ export default function SpecialistDashboard() {
               : 'bg-amber-100 text-amber-800'
           }`}
         >
-          {status === 'approved' && '✓ Проверен и опубликован в каталоге'}
-          {status === 'pending' && '⏳ На проверке у администратора'}
-          {status === 'rejected' && '✕ Требуются правки'}
+          {status === 'approved' && text.approved}
+          {status === 'pending' && text.pending}
+          {status === 'rejected' && text.rejected}
         </span>
       </div>
 
       {status === 'rejected' && rejectionReason && (
         <div className="bg-red-50 border border-red-200 rounded-xl p-4 text-sm text-[#b3392f]">
-          <b>Комментарий модератора:</b> {rejectionReason}
+          <b>{text.moderatorComment}</b> {rejectionReason}
         </div>
       )}
 
@@ -156,11 +153,11 @@ export default function SpecialistDashboard() {
       )}
 
       <form onSubmit={handleSaveProfile} className="bg-white border border-[#d3e2df] rounded-2xl p-6 space-y-4">
-        <h2 className="text-lg font-bold">1. Данные анкеты</h2>
+        <h2 className="text-lg font-bold">{text.formTitle}</h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm text-[#58727a] mb-1">Имя и фамилия</label>
+            <label className="block text-sm text-[#58727a] mb-1">{dictionary.login.name}</label>
             <input
               required
               value={fullName}
@@ -169,7 +166,7 @@ export default function SpecialistDashboard() {
             />
           </div>
           <div>
-            <label className="block text-sm text-[#58727a] mb-1">Телефон / WhatsApp</label>
+            <label className="block text-sm text-[#58727a] mb-1">{dictionary.request.phone}</label>
             <input
               required
               value={phone}
@@ -178,31 +175,31 @@ export default function SpecialistDashboard() {
             />
           </div>
           <div>
-            <label className="block text-sm text-[#58727a] mb-1">Специальность</label>
+            <label className="block text-sm text-[#58727a] mb-1">{text.specialty}</label>
             <select
               value={specialty}
               onChange={(e) => setSpecialty(e.target.value)}
               className="w-full border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3.5 py-2.5"
             >
-              <option>Сиделка</option>
-              <option>Медсестра</option>
-              <option>Медкомпаньон</option>
+              {Object.entries(dictionary.common.specialties).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
             </select>
           </div>
           <div>
-            <label className="block text-sm text-[#58727a] mb-1">Город</label>
+            <label className="block text-sm text-[#58727a] mb-1">{dictionary.common.city}</label>
             <select
               value={city}
               onChange={(e) => setCity(e.target.value)}
               className="w-full border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3.5 py-2.5"
             >
-              <option>Алматы</option>
-              <option>Астана</option>
-              <option>Шымкент</option>
+              {Object.entries(dictionary.common.cities).map(([value, label]) => (
+                <option key={value} value={value}>{label}</option>
+              ))}
             </select>
           </div>
           <div>
-            <label className="block text-sm text-[#58727a] mb-1">Опыт работы (лет)</label>
+            <label className="block text-sm text-[#58727a] mb-1">{text.experience}</label>
             <input
               type="number"
               min="0"
@@ -214,7 +211,7 @@ export default function SpecialistDashboard() {
             />
           </div>
           <div>
-            <label className="block text-sm text-[#58727a] mb-1">Ставка (₸ / час)</label>
+            <label className="block text-sm text-[#58727a] mb-1">{text.rate}</label>
             <input
               type="number"
               min="500"
@@ -228,9 +225,9 @@ export default function SpecialistDashboard() {
         </div>
 
         <div>
-          <label className="block text-sm text-[#58727a] mb-1">Навыки (через запятую)</label>
+          <label className="block text-sm text-[#58727a] mb-1">{text.skills}</label>
           <input
-            placeholder="Лежачие больные, Капельницы, Деменция, Ночные смены"
+            placeholder={text.skillsPlaceholder}
             value={skillsText}
             onChange={(e) => setSkillsText(e.target.value)}
             className="w-full border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3.5 py-2.5"
@@ -238,7 +235,7 @@ export default function SpecialistDashboard() {
         </div>
 
         <div>
-          <label className="block text-sm text-[#58727a] mb-1">О себе и опыте</label>
+          <label className="block text-sm text-[#58727a] mb-1">{text.about}</label>
           <textarea
             rows={3}
             required
@@ -252,29 +249,29 @@ export default function SpecialistDashboard() {
           disabled={saving}
           className="px-6 py-2.5 rounded-full bg-[#1f7a6d] hover:bg-[#16594f] text-white font-medium cursor-pointer"
         >
-          {saving ? 'Сохраняем...' : 'Сохранить анкету'}
+          {saving ? text.saving : text.save}
         </button>
       </form>
 
       <div className="bg-white border border-[#d3e2df] rounded-2xl p-6 space-y-4">
-        <h2 className="text-lg font-bold">2. Документы для проверки</h2>
+        <h2 className="text-lg font-bold">{text.documentsTitle}</h2>
         <p className="text-sm text-[#58727a]">
-          Файлы хранятся в закрытом хранилище и доступны только вам и администратору проверки.
+          {text.documentsInfo}
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-          {Object.entries(DOC_LABELS).map(([type, label]) => {
+          {Object.entries(text.documentLabels).map(([type, label]) => {
             const uploaded = documents.find((d) => d.doc_type === type);
             return (
               <div key={type} className="border border-[#d3e2df] rounded-xl p-4 space-y-2">
                 <div className="font-medium text-sm">{label}</div>
                 {uploaded ? (
-                  <div className="text-xs text-[#1f7a6d]">✓ Загружен: {uploaded.file_name}</div>
+                  <div className="text-xs text-[#1f7a6d]">{text.uploadedFile.replace('{name}', uploaded.file_name)}</div>
                 ) : (
-                  <div className="text-xs text-[#58727a]">Файл не загружен</div>
+                  <div className="text-xs text-[#58727a]">{text.notUploaded}</div>
                 )}
                 <label className="inline-block px-3 py-1.5 rounded-full bg-[#e1efec] text-[#16594f] text-xs font-medium cursor-pointer">
-                  {uploadingType === type ? 'Загрузка...' : 'Выбрать файл'}
+                  {uploadingType === type ? text.uploading : text.chooseFile}
                   <input
                     type="file"
                     accept=".pdf,.jpg,.jpeg,.png"
@@ -289,9 +286,9 @@ export default function SpecialistDashboard() {
       </div>
 
       <div className="bg-white border border-[#d3e2df] rounded-2xl p-6 space-y-3">
-        <h2 className="text-lg font-bold">3. Входящие заявки от семей ({requests.length})</h2>
+        <h2 className="text-lg font-bold">{text.requestsTitle} ({requests.length})</h2>
         {!requests.length ? (
-          <p className="text-sm text-[#58727a]">После одобрения анкеты здесь появятся заявки от семей.</p>
+          <p className="text-sm text-[#58727a]">{text.noRequests}</p>
         ) : (
           requests.map((req) => (
             <div key={req.id} className="border border-[#d3e2df] rounded-xl p-4 text-sm space-y-1">
@@ -299,7 +296,7 @@ export default function SpecialistDashboard() {
                 <span>{req.contact_name} · {req.city}</span>
                 <span className="text-[#1f7a6d]">{req.contact_phone}</span>
               </div>
-              <div className="text-[#58727a]">График: {req.schedule_info || 'Уточнить'}</div>
+              <div className="text-[#58727a]">{text.schedule} {req.schedule_info || text.clarify}</div>
               {req.notes && <p>{req.notes}</p>}
             </div>
           ))
