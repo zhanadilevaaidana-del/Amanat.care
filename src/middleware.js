@@ -80,5 +80,7 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/((?!api/|src/api/|src/app/api/|_next/|favicon.ico|sitemap.xml|robots.txt).*)'],
+  matcher: [
+    '/((?!api/|src/api/|src/app/api/|_next/|favicon.ico|sitemap.xml|robots.txt|.*\\.(?:png|jpe?g|gif|webp|avif|svg)$).*)',
+  ],
 };
