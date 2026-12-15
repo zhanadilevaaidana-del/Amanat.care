@@ -2,6 +2,7 @@ import './globals.css';
 import { createClient } from '@/lib/supabase/server';
 import Header from '@/components/Header';
 import AiChat from '@/components/AiChat';
+import YandexMetrika from '@/components/YandexMetrika';
 
 export const metadata = {
   title: 'Amanat.care — проверенные сиделки и медсёстры',
@@ -36,6 +37,9 @@ export default async function RootLayout({ children }) {
         className="min-h-screen flex flex-col"
         style={{ fontFamily: "'Onest', system-ui, sans-serif" }}
       >
+        {process.env.NEXT_PUBLIC_YM_ID && /^\d+$/.test(process.env.NEXT_PUBLIC_YM_ID) && (
+          <YandexMetrika counterId={process.env.NEXT_PUBLIC_YM_ID} />
+        )}
         <Header user={user} role={role} />
         <main className="flex-1">{children}</main>
         <footer className="border-t border-[#d3e2df] py-6 px-4 text-center text-xs text-[#58727a]">
