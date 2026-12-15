@@ -1,0 +1,229 @@
+{
+  "meta": {
+    "home": {
+      "title": "Amanat.care — verified caregivers and nurses in Almaty",
+      "description": "Find verified caregivers, nurses and medical companions for elderly or seriously ill loved ones. Documents and certificates are checked before you meet."
+    },
+    "families": {
+      "title": "Caregiver for your loved one in Almaty — Amanat.care",
+      "description": "Find a verified caregiver, nurse or medical companion for your loved one. Documents, certificates and background checks are verified before the first meeting."
+    },
+    "caregivers": {
+      "title": "Care requests from families for caregivers and nurses — Amanat.care",
+      "description": "Receive requests from families and build a profile with a verified reputation: checked documents, certificates and reviews."
+    },
+    "news": {
+      "title": "Project news — Amanat.care",
+      "description": "How we are building Amanat.care: from the first idea to our first requests and pitch."
+    }
+  },
+  "nav": {
+    "label": "Main navigation",
+    "team": "About us",
+    "project": "The project",
+    "gallery": "Gallery",
+    "news": "News",
+    "contacts": "Contacts",
+    "families": "For families",
+    "caregivers": "For specialists",
+    "menu": "Menu",
+    "closeMenu": "Close menu",
+    "language": "Language",
+    "skip": "Skip to content"
+  },
+  "auth": {
+    "specialist": "I'm a specialist",
+    "login": "Sign in / Request",
+    "specialistCabinet": "Specialist account",
+    "myRequests": "My requests",
+    "admin": "Admin panel",
+    "signOut": "Sign out"
+  },
+  "specialties": {
+    "Сиделка": "Caregiver",
+    "Медсестра": "Nurse",
+    "Медкомпаньон": "Medical companion"
+  },
+  "cities": {
+    "Алматы": "Almaty",
+    "Астана": "Astana",
+    "Шымкент": "Shymkent"
+  },
+  "catalog": {
+    "title": "Reliable care for your loved ones starts here",
+    "subtitle": "Verified caregivers, nurses and medical companions. Documents and certificates are checked before the first meeting.",
+    "filtersLabel": "Catalog filters",
+    "anySpecialist": "Any specialist",
+    "anyCity": "Any city",
+    "maxPrice": "Max price (₸/hour)",
+    "minExp": "Min. experience (years)",
+    "query": "Name or skill",
+    "check1": "Document check",
+    "check2": "Criminal record certificate",
+    "check3": "Real reviews from families",
+    "generalRequest": "Request a personal match",
+    "verifiedTitle": "Verified specialists",
+    "all": "All",
+    "emptyBefore": "No specialists match these filters yet.",
+    "emptyLink": "Leave a request",
+    "emptyAfter": " and we will find a specialist for you.",
+    "specialistFallback": "Specialist",
+    "experience": "{n} yrs experience",
+    "docsChecked": "✓ Documents and certificate verified",
+    "perHour": "/hour",
+    "profile": "Profile",
+    "request": "Request"
+  },
+  "form": {
+    "titleGeneral": "Request care",
+    "titleSpecialist": "Request to {name}",
+    "name": "Your name",
+    "phone": "Phone / WhatsApp",
+    "city": "City",
+    "specialty": "Who you need",
+    "date": "Start date",
+    "schedule": "Schedule",
+    "schedulePlaceholder": "For example, 9:00 to 18:00",
+    "notes": "Care details",
+    "notesPlaceholder": "Age of the person, diagnosis, required procedures",
+    "phoneError": "Please enter a valid phone number (at least 10 digits).",
+    "submitError": "We couldn't send your request. Please try again.",
+    "submit": "Send request",
+    "submitting": "Sending...",
+    "sentTitle": "Request received",
+    "sentSpecialist": "We've passed your request to {name}. An Amanat.care coordinator will contact you shortly.",
+    "sentGeneral": "An Amanat.care coordinator will select 2–3 verified specialists for your needs and contact you.",
+    "done": "Done",
+    "close": "Close"
+  },
+  "request": {
+    "eyebrow": "Request",
+    "title": "Leave a request",
+    "text": "Tell us what kind of care is needed — a coordinator will select 2–3 verified specialists and get in touch.",
+    "caregiversTitle": "Request from a specialist",
+    "caregiversText": "Leave your contacts — a coordinator will explain how to create a profile and pass verification.",
+    "caregiversRegister": "Ready already? Sign up as a specialist"
+  },
+  "project": {
+    "eyebrow": "The project",
+    "title": "Care you can trust",
+    "idea": "Amanat.care is a digital platform where families find verified caregivers, nurses and medical companions for elderly or seriously ill relatives. AI helps check profiles, documents, certificates, criminal record certificates and reviews, and a coordinator guides the match all the way to the first meeting.",
+    "problemTitle": "The problem",
+    "problem": "Caregivers are usually found through acquaintances and classified ads. It is hard for a family to check the experience, documents and reputation of the person they trust with someone so close.",
+    "solutionTitle": "Our solution",
+    "solution": "We bring specialist profiles together in one place and verify them before the first meeting. Families see exactly what has been checked and can choose with confidence.",
+    "verifyTitle": "How verification works",
+    "verifySteps": [
+      { "title": "Profile", "text": "The specialist fills in a profile: experience, skills, schedule and hourly rate." },
+      { "title": "Documents", "text": "They upload an ID card, a diploma or certificates, and a criminal record certificate." },
+      { "title": "AI check", "text": "AI compares the document data with the profile and flags any mismatches for a moderator." },
+      { "title": "Reviews", "text": "After the work, families leave reviews that shape the specialist's rating." }
+    ],
+    "videoTitle": "Meet the team",
+    "videoSoon": "Video coming soon",
+    "playVideo": "Watch the video",
+    "pitchTitle": "Project presentation",
+    "pitchText": "Our model, market and plans in detail — in the presentation.",
+    "openPitch": "Open presentation",
+    "openSales": "Partner presentation",
+    "soon": "Soon"
+  },
+  "team": {
+    "eyebrow": "About us",
+    "title": "The Amanat.care team",
+    "subtitle": "The people building a platform for caring for loved ones.",
+    "photoSoon": "Photo placeholder",
+    "roles": {
+      "ceo": "CEO",
+      "cofounder": "Co-founder",
+      "designer": "UI/UX designer"
+    }
+  },
+  "gallery": {
+    "eyebrow": "Gallery",
+    "title": "Moments from the project",
+    "open": "Open photo: {alt}",
+    "close": "Close",
+    "prev": "Previous photo",
+    "next": "Next photo",
+    "counter": "{current} of {total}",
+    "hint": "Use the ← → arrow keys to navigate and Esc to close."
+  },
+  "news": {
+    "eyebrow": "News",
+    "title": "How we are building Amanat.care",
+    "subtitle": "Project milestones, step by step.",
+    "readMore": "Read more",
+    "all": "All news",
+    "back": "Back to all news",
+    "home": "Home"
+  },
+  "contacts": {
+    "eyebrow": "Contacts",
+    "title": "Get in touch",
+    "subtitle": "Write to us — we'll answer questions about matching and partnerships.",
+    "email": "Email",
+    "telegram": "Telegram",
+    "instagram": "Instagram",
+    "city": "Almaty, Kazakhstan",
+    "mapTitle": "Map: Almaty, Kazakhstan",
+    "soon": "Coming soon"
+  },
+  "footer": {
+    "disclaimer": "© Amanat.care. A platform for verifying and matching care specialists. Not a substitute for emergency medical care.",
+    "request": "Leave a request",
+    "socials": "Follow us",
+    "sections": "Sections",
+    "language": "Language"
+  },
+  "landing": {
+    "stepLabel": "Step {n}"
+  },
+  "families": {
+    "eyebrow": "For families",
+    "title": "A verified caregiver for your loved one — without a long search",
+    "subtitle": "Specialists' documents, certificates and background checks are verified before the first meeting. You choose with peace of mind.",
+    "benefitsTitle": "Why Amanat.care",
+    "benefits": [
+      { "title": "Verified specialists", "text": "Caregivers, nurses and medical companions go through profile and document checks." },
+      { "title": "Checked before you meet", "text": "ID, diploma or certificates and a criminal record certificate are verified before the first meeting." },
+      { "title": "Matched to your needs", "text": "Describe your loved one's condition and the schedule you need — a coordinator will suggest suitable specialists." }
+    ],
+    "stepsTitle": "How it works",
+    "steps": [
+      { "title": "Leave a request", "text": "Tell us who you need, the city, schedule and care details." },
+      { "title": "Get a shortlist", "text": "A coordinator selects 2–3 verified specialists and contacts you." },
+      { "title": "Meet and decide", "text": "Choose a specialist, arrange a meeting and get started." }
+    ],
+    "trustTitle": "What we verify",
+    "trustItems": ["ID card", "Diploma or certificates", "Criminal record certificate", "Reviews from families"],
+    "trustNote": "Verification reduces risk, but it does not replace meeting the specialist in person.",
+    "ctaTitle": "Ready to find help?",
+    "ctaText": "The request takes just a couple of minutes.",
+    "cta": "Leave a request"
+  },
+  "caregivers": {
+    "eyebrow": "For caregivers, nurses and companions",
+    "title": "Requests from families and a profile people trust",
+    "subtitle": "Pass verification once — and families will see that your documents and experience are confirmed.",
+    "benefitsTitle": "What you get",
+    "benefits": [
+      { "title": "Requests from families", "text": "Families find you in the Amanat.care catalog and send requests straight to your account." },
+      { "title": "Verified reputation", "text": "Checked documents are marked in your profile and show families that you can be trusted." },
+      { "title": "Reviews work for you", "text": "Every family review builds your rating and helps you receive new requests." }
+    ],
+    "stepsTitle": "How it works",
+    "steps": [
+      { "title": "Create a profile", "text": "Add your specialty, experience, skills, schedule and hourly rate." },
+      { "title": "Get verified", "text": "Upload your documents — once verified, your profile appears in the catalog." },
+      { "title": "Receive requests", "text": "Requests from families arrive in your specialist account." }
+    ],
+    "trustTitle": "What verification confirms",
+    "trustItems": ["ID card", "Diploma or certificates", "Criminal record certificate", "Reviews from families"],
+    "trustNote": "Verified documents are shown as badges in your profile.",
+    "ctaTitle": "Want to receive requests?",
+    "ctaText": "Leave your contacts — a coordinator will help you get verified.",
+    "cta": "Leave a request",
+    "secondaryCta": "Sign up as a specialist"
+  }
+}
