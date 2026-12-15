@@ -1,6 +1,7 @@
 import '../../globals.css';
 import { headers } from 'next/headers';
 import { notFound } from 'next/navigation';
+import Link from 'next/link';
 import { createClient } from '@/lib/supabase/server';
 import Header from '@/components/Header';
 import AiChat from '@/components/AiChat';
@@ -74,6 +75,11 @@ export default async function LocaleLayout({ children, params }) {
           <Header user={user} role={role} locale={lang} dictionary={dictionary} />
           <main className="flex-1">{children}</main>
           <footer className="border-t border-[#d3e2df] py-6 px-4 text-center text-xs text-[#58727a]">
+            <div className="flex justify-center mb-2">
+              <Link href={`/${lang}/news`} className="text-[#1f7a6d] hover:underline">
+                {dictionary.common.news}
+              </Link>
+            </div>
             © Amanat.care. {dictionary.common.footer}
           </footer>
           <AiChat locale={lang} dictionary={dictionary} />

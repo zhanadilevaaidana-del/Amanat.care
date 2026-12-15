@@ -40,6 +40,9 @@ export default function Header({ user, role, locale, dictionary }) {
           <Link href={`/${locale}#contacts`} className="px-2 py-2 text-[#58727a] hover:text-[#1f7a6d]">
             {text.contacts}
           </Link>
+          <Link href={`/${locale}/news`} className="px-2 py-2 text-[#58727a] hover:text-[#1f7a6d]">
+            {text.news}
+          </Link>
           <label className="sr-only" htmlFor="language-select">{dictionary.common.language}</label>
           <select
             id="language-select"
