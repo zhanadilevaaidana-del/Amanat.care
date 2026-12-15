@@ -28,6 +28,18 @@ export default function Header({ user, role, locale, dictionary }) {
         </Link>
 
         <nav className="flex items-center gap-2 flex-wrap text-sm">
+          <Link href={`/${locale}#about`} className="px-2 py-2 text-[#58727a] hover:text-[#1f7a6d]">
+            {text.about}
+          </Link>
+          <Link href={`/${locale}#project`} className="px-2 py-2 text-[#58727a] hover:text-[#1f7a6d]">
+            {text.project}
+          </Link>
+          <Link href={`/${locale}#gallery`} className="px-2 py-2 text-[#58727a] hover:text-[#1f7a6d]">
+            {text.gallery}
+          </Link>
+          <Link href={`/${locale}#contacts`} className="px-2 py-2 text-[#58727a] hover:text-[#1f7a6d]">
+            {text.contacts}
+          </Link>
           <label className="sr-only" htmlFor="language-select">{dictionary.common.language}</label>
           <select
             id="language-select"

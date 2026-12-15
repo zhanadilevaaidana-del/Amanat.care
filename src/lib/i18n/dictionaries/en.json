@@ -15,6 +15,10 @@
     "cancel": "Cancel",
     "loading": "Loading...",
     "language": "Language",
+    "about": "About us",
+    "project": "About the project",
+    "gallery": "Gallery",
+    "contacts": "Contacts",
     "city": "City",
     "anyCity": "Any city",
     "specialties": {
@@ -209,5 +213,46 @@
     "familyReviews": "Family reviews",
     "noReviews": "No published reviews yet.",
     "family": "Family"
+  },
+  "sections": {
+    "teamTitle": "About us",
+    "teamMembers": [
+      {
+        "name": "Zharkymbekova Aigerim",
+        "role": "CEO",
+        "bio": "Completed an internship in business process implementation and has practical experience in operational optimization and management."
+      },
+      {
+        "name": "Zhanadilkyzy Aidana",
+        "role": "Co-founder",
+        "bio": "A certified specialist with verified qualifications and strong experience in effective communications."
+      },
+      {
+        "name": "Alina",
+        "role": "UI/UX Designer",
+        "bio": "Creates a convenient and modern platform interface, improving the user experience and visual side of the product."
+      }
+    ],
+    "projectTitle": "About the project",
+    "ideaTitle": "Idea",
+    "idea": "Amanat.care is a digital platform where families find verified caregivers, nurses, and medical companions for elderly or seriously ill relatives. The platform brings search, verification, and specialist selection together in one place. Trust is ensured by AI verification of profiles, documents, certificates, background checks, and reviews.",
+    "problemTitle": "Problem",
+    "problem": "Families search for care through acquaintances and advertisements, with no way to verify the qualifications and reputation of the person they are letting near their loved one. This creates a high risk of hiring an unverified specialist, and if problems arise, they have to start searching for a replacement from scratch.",
+    "solutionTitle": "Solution",
+    "solution": "Amanat.care verifies every specialist using AI (documents, certificates, background checks, and reviews) and shows families only verified profiles. A family chooses a provider, makes an arrangement, and monitors the work directly on the platform.",
+    "videoTitle": "Project video",
+    "presentationTitle": "Presentation",
+    "openPresentation": "Open presentation",
+    "openSales": "Open sales",
+    "galleryTitle": "Gallery",
+    "galleryClose": "Close",
+    "galleryPrevious": "Previous image",
+    "galleryNext": "Next image",
+    "contactsTitle": "Contacts",
+    "email": "Email",
+    "telegram": "Telegram",
+    "instagram": "Instagram",
+    "address": "Address",
+    "mapTitle": "Map: Amanat.care address"
   }
 }

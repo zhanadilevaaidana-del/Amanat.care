@@ -3,6 +3,7 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import CareRequestModal from './CareRequestModal';
+import SiteSections from './SiteSections';
 import { useI18n } from './I18nProvider';
 
 export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
@@ -217,6 +218,7 @@ export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
         specialist={selectedSpecialist}
         currentUser={currentUser}
       />
+      <SiteSections />
     </div>
   );
 }
