@@ -1,8 +1,42 @@
 import { createServerClient } from '@supabase/ssr';
 import { NextResponse } from 'next/server';
+import { defaultLocale, isLocale } from '@/lib/i18n';
 
 export async function middleware(request) {
-  let response = NextResponse.next({ request });
+  const { pathname } = request.nextUrl;
+  if (pathname.startsWith('/src/app/api/')) return NextResponse.next();
+
+  const segments = pathname.split('/').filter(Boolean);
+  const firstSegment = segments[0];
+
+  if (pathname === '/') {
+    return NextResponse.redirect(new URL(`/${defaultLocale}`, request.url));
+  }
+
+  if (!isLocale(firstSegment)) {
+    const url = request.nextUrl.clone();
+    url.pathname = `/${defaultLocale}${pathname}`;
+    return NextResponse.redirect(url);
+  }
+
+  const locale = firstSegment;
+  const localizedPathname = `/${segments.slice(1).join('/')}`;
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set('x-amanat-locale', locale);
+  requestHeaders.set('x-amanat-path', pathname);
+
+  if (
+    !localizedPathname.startsWith('/dashboard') &&
+    !localizedPathname.startsWith('/admin')
+  ) {
+    return NextResponse.next({
+      request: { headers: requestHeaders },
+    });
+  }
+
+  let response = NextResponse.next({
+    request: { headers: requestHeaders },
+  });
 
   const supabase = createServerClient(
     process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -26,13 +60,11 @@ export async function middleware(request) {
   );
 
   const { data: { user } } = await supabase.auth.getUser();
-  const pathname = request.nextUrl.pathname;
-
-  if ((pathname.startsWith('/dashboard') || pathname.startsWith('/admin')) && !user) {
-    return NextResponse.redirect(new URL('/login', request.url));
+  if (!user) {
+    return NextResponse.redirect(new URL(`/${locale}/login`, request.url));
   }
 
-  if (pathname.startsWith('/admin') && user) {
+  if (localizedPathname.startsWith('/admin')) {
     const { data: profile } = await supabase
       .from('profiles')
       .select('role')
@@ -40,7 +72,7 @@ export async function middleware(request) {
       .single();
 
     if (profile?.role !== 'admin') {
-      return NextResponse.redirect(new URL('/', request.url));
+      return NextResponse.redirect(new URL(`/${locale}`, request.url));
     }
   }
 
@@ -48,5 +80,5 @@ export async function middleware(request) {
 }
 
 export const config = {
-  matcher: ['/dashboard/:path*', '/admin/:path*'],
+  matcher: ['/((?!api/|src/api/|src/app/api/|_next/|favicon.ico|sitemap.xml|robots.txt).*)'],
 };

@@ -2,8 +2,11 @@
 
 import { useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { useI18n } from './I18nProvider';
 
 export default function CareRequestModal({ isOpen, onClose, specialist = null, currentUser = null }) {
+  const { dictionary } = useI18n();
+  const text = dictionary.request;
   const [contactName, setContactName] = useState('');
   const [contactPhone, setContactPhone] = useState('');
   const [city, setCity] = useState(specialist?.city || 'Алматы');
@@ -24,7 +27,7 @@ export default function CareRequestModal({ isOpen, onClose, specialist = null, c
     setError('');
 
     if (contactPhone.replace(/\D/g, '').length < 10) {
-      setError('Укажите корректный номер телефона (минимум 10 цифр).');
+      setError(text.invalidPhone);
       return;
     }
 
@@ -43,7 +46,7 @@ export default function CareRequestModal({ isOpen, onClose, specialist = null, c
 
     setSubmitting(false);
     if (insertError) {
-      setError('Не удалось отправить заявку. Попробуйте ещё раз.');
+      setError(text.sendError);
       return;
     }
     setSent(true);
@@ -55,7 +58,7 @@ export default function CareRequestModal({ isOpen, onClose, specialist = null, c
         <button
           onClick={() => { setSent(false); onClose(); }}
           className="absolute right-4 top-4 text-2xl text-[#58727a] hover:text-[#12313a] cursor-pointer"
-          aria-label="Закрыть"
+          aria-label={dictionary.common.close}
         >
           ×
         </button>
@@ -65,27 +68,29 @@ export default function CareRequestModal({ isOpen, onClose, specialist = null, c
             <div className="w-12 h-12 rounded-full bg-[#e1efec] text-[#1f7a6d] grid place-items-center mx-auto text-xl font-bold">
               ✓
             </div>
-            <h3 className="text-xl font-bold">Заявка принята</h3>
+            <h3 className="text-xl font-bold">{text.successTitle}</h3>
             <p className="text-sm text-[#58727a]">
               {specialist
-                ? `Мы передали запрос специалисту (${specialist.profiles?.full_name}). Координатор Amanat.care свяжется с вами в ближайшее время.`
-                : 'Координатор Amanat.care подберёт 2–3 проверенных специалистов под ваши задачи и свяжется с вами.'}
+                ? text.specialistSent.replace('{name}', specialist.profiles?.full_name || '')
+                : text.generalSent}
             </p>
             <button
               onClick={() => { setSent(false); onClose(); }}
               className="px-6 py-2.5 rounded-full bg-[#1f7a6d] text-white font-medium cursor-pointer"
             >
-              Готово
+              {text.done}
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3.5">
             <h3 className="text-xl font-bold">
-              {specialist ? `Заявка специалисту: ${specialist.profiles?.full_name}` : 'Оставить запрос на уход'}
+              {specialist
+                ? text.toSpecialist.replace('{name}', specialist.profiles?.full_name || '')
+                : text.title}
             </h3>
 
             <div>
-              <label className="block text-sm text-[#58727a] mb-1">Ваше имя</label>
+              <label className="block text-sm text-[#58727a] mb-1">{text.name}</label>
               <input
                 required
                 value={contactName}
@@ -95,7 +100,7 @@ export default function CareRequestModal({ isOpen, onClose, specialist = null, c
             </div>
 
             <div>
-              <label className="block text-sm text-[#58727a] mb-1">Телефон / WhatsApp</label>
+              <label className="block text-sm text-[#58727a] mb-1">{text.phone}</label>
               <input
                 required
                 type="tel"
@@ -108,34 +113,34 @@ export default function CareRequestModal({ isOpen, onClose, specialist = null, c
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm text-[#58727a] mb-1">Город</label>
+                <label className="block text-sm text-[#58727a] mb-1">{dictionary.common.city}</label>
                 <select
                   value={city}
                   onChange={(e) => setCity(e.target.value)}
                   className="w-full border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3.5 py-2.5"
                 >
-                  <option>Алматы</option>
-                  <option>Астана</option>
-                  <option>Шымкент</option>
+                  {Object.entries(dictionary.common.cities).map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
                 </select>
               </div>
               <div>
-                <label className="block text-sm text-[#58727a] mb-1">Кто нужен</label>
+                <label className="block text-sm text-[#58727a] mb-1">{text.whoNeeded}</label>
                 <select
                   value={neededSpecialty}
                   onChange={(e) => setNeededSpecialty(e.target.value)}
                   className="w-full border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3.5 py-2.5"
                 >
-                  <option>Сиделка</option>
-                  <option>Медсестра</option>
-                  <option>Медкомпаньон</option>
+                  {Object.entries(dictionary.common.specialties).map(([value, label]) => (
+                    <option key={value} value={value}>{label}</option>
+                  ))}
                 </select>
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-sm text-[#58727a] mb-1">Дата начала</label>
+                <label className="block text-sm text-[#58727a] mb-1">{text.startDate}</label>
                 <input
                   type="date"
                   value={preferredDate}
@@ -144,9 +149,9 @@ export default function CareRequestModal({ isOpen, onClose, specialist = null, c
                 />
               </div>
               <div>
-                <label className="block text-sm text-[#58727a] mb-1">График</label>
+                <label className="block text-sm text-[#58727a] mb-1">{text.schedule}</label>
                 <input
-                  placeholder="Например, с 9:00 до 18:00"
+                  placeholder={text.schedulePlaceholder}
                   value={scheduleInfo}
                   onChange={(e) => setScheduleInfo(e.target.value)}
                   className="w-full border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3.5 py-2.5"
@@ -155,10 +160,10 @@ export default function CareRequestModal({ isOpen, onClose, specialist = null, c
             </div>
 
             <div>
-              <label className="block text-sm text-[#58727a] mb-1">Особенности ухода</label>
+              <label className="block text-sm text-[#58727a] mb-1">{text.careDetails}</label>
               <textarea
                 rows={3}
-                placeholder="Возраст подопечного, диагноз, необходимые процедуры"
+                placeholder={text.carePlaceholder}
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 className="w-full border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3.5 py-2.5"
@@ -171,7 +176,7 @@ export default function CareRequestModal({ isOpen, onClose, specialist = null, c
               disabled={submitting}
               className="w-full py-3 rounded-full bg-[#1f7a6d] hover:bg-[#16594f] text-white font-medium cursor-pointer"
             >
-              {submitting ? 'Отправляем...' : 'Отправить заявку'}
+              {submitting ? text.sending : text.submit}
             </button>
           </form>
         )}
