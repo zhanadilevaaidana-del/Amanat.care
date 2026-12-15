@@ -2,8 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import { createClient } from '@/lib/supabase/client';
+import { useI18n } from '@/components/I18nProvider';
 
 export default function AdminPage() {
+  const { dictionary } = useI18n();
+  const text = dictionary.admin;
   const supabase = createClient();
 
   const [specialists, setSpecialists] = useState([]);
@@ -65,7 +68,7 @@ export default function AdminPage() {
       .from('specialists')
       .update({
         verification_status: 'rejected',
-        rejection_reason: rejectNotes[specId] || 'Загрузите читаемые копии удостоверения, диплома и справки.',
+        rejection_reason: rejectNotes[specId] || text.rejectionDefault,
       })
       .eq('id', specId);
 
@@ -79,10 +82,10 @@ export default function AdminPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-8 space-y-10">
-      <h1 className="text-2xl font-bold">Панель администратора Amanat.care</h1>
+      <h1 className="text-2xl font-bold">{text.title}</h1>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-bold">Специалисты на проверке и в базе ({specialists.length})</h2>
+        <h2 className="text-xl font-bold">{text.specialistsTitle} ({specialists.length})</h2>
 
         <div className="space-y-4">
           {specialists.map((s) => {
@@ -92,14 +95,14 @@ export default function AdminPage() {
                 <div className="flex flex-wrap justify-between gap-3">
                   <div>
                     <div className="font-bold text-lg">
-                      {s.profiles?.full_name || 'Без имени'} · {s.specialty}
+                      {s.profiles?.full_name || text.noName} · {dictionary.common.specialties[s.specialty] || s.specialty}
                     </div>
                     <div className="text-sm text-[#58727a]">
-                      {s.city} · опыт {s.experience_years} лет · {s.hourly_rate.toLocaleString('ru-RU')} ₸/час · Тел: {s.profiles?.phone}
+                      {dictionary.common.cities[s.city] || s.city} · {text.experience} {s.experience_years} {text.experienceUnit} · {s.hourly_rate.toLocaleString()} ₸{dictionary.catalog.hour} · {text.phone} {s.profiles?.phone}
                     </div>
                   </div>
                   <span className="text-sm font-bold uppercase px-3 py-1 rounded-full bg-[#f3f7f6]">
-                    {s.verification_status}
+                    {text.verificationStatuses[s.verification_status] || s.verification_status}
                   </span>
                 </div>
 
@@ -107,7 +110,7 @@ export default function AdminPage() {
 
                 <div className="flex flex-wrap gap-2">
                   {docs.length === 0 ? (
-                    <span className="text-xs text-[#b3392f]">Документы ещё не загружены</span>
+                    <span className="text-xs text-[#b3392f]">{text.noDocuments}</span>
                   ) : (
                     docs.map((doc) => (
                       <button
@@ -115,7 +118,7 @@ export default function AdminPage() {
                         onClick={() => openDocument(doc.file_path)}
                         className="text-xs px-3 py-1.5 rounded-lg border border-[#1f7a6d] text-[#1f7a6d] hover:bg-[#e1efec] cursor-pointer"
                       >
-                        📄 {doc.doc_type}: {doc.file_name}
+                        📄 {text.documentLabels?.[doc.doc_type] || dictionary.specialistDashboard.documentLabels[doc.doc_type] || doc.doc_type}: {doc.file_name}
                       </button>
                     ))
                   )}
@@ -126,10 +129,10 @@ export default function AdminPage() {
                     onClick={() => handleApprove(s.id)}
                     className="px-4 py-2 rounded-full bg-[#1f7a6d] text-white text-sm font-medium hover:bg-[#16594f] cursor-pointer"
                   >
-                    ✓ Одобрить и опубликовать
+                    {text.approve}
                   </button>
                   <input
-                    placeholder="Причина отклонения (если отказ)"
+                    placeholder={text.rejectPlaceholder}
                     value={rejectNotes[s.id] || ''}
                     onChange={(e) => setRejectNotes({ ...rejectNotes, [s.id]: e.target.value })}
                     className="border border-[#d3e2df] bg-[#f3f7f6] rounded-full px-3.5 py-1.5 text-sm flex-1 min-w-[220px]"
@@ -138,7 +141,7 @@ export default function AdminPage() {
                     onClick={() => handleReject(s.id)}
                     className="px-4 py-2 rounded-full border border-[#b3392f] text-[#b3392f] text-sm font-medium hover:bg-red-50 cursor-pointer"
                   >
-                    Отклонить
+                    {text.reject}
                   </button>
                 </div>
               </div>
@@ -148,16 +151,16 @@ export default function AdminPage() {
       </section>
 
       <section className="space-y-4">
-        <h2 className="text-xl font-bold">Заявки от семей ({requests.length})</h2>
+        <h2 className="text-xl font-bold">{text.requestsTitle} ({requests.length})</h2>
         <div className="overflow-x-auto bg-white border border-[#d3e2df] rounded-2xl">
           <table className="w-full text-sm text-left">
             <thead className="bg-[#f3f7f6] text-[#58727a]">
               <tr>
-                <th className="p-3.5">Семья / Контакт</th>
-                <th className="p-3.5">Город / Кто нужен</th>
-                <th className="p-3.5">Выбранный специалист</th>
-                <th className="p-3.5">График и детали</th>
-                <th className="p-3.5">Статус</th>
+                <th className="p-3.5">{text.familyContact}</th>
+                <th className="p-3.5">{text.cityNeeded}</th>
+                <th className="p-3.5">{text.selectedSpecialist}</th>
+                <th className="p-3.5">{text.scheduleDetails}</th>
+                <th className="p-3.5">{text.status}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#d3e2df]">
@@ -168,10 +171,10 @@ export default function AdminPage() {
                     <div className="text-[#1f7a6d]">{r.contact_phone}</div>
                   </td>
                   <td className="p-3.5">
-                    {r.city} · {r.needed_specialty}
+                    {dictionary.common.cities[r.city] || r.city} · {dictionary.common.specialties[r.needed_specialty] || r.needed_specialty}
                   </td>
                   <td className="p-3.5">
-                    {r.specialists?.profiles?.full_name || 'Общий подбор'}
+                    {r.specialists?.profiles?.full_name || text.generalMatch}
                   </td>
                   <td className="p-3.5 max-w-xs">
                     <div>{r.schedule_info}</div>
@@ -183,11 +186,11 @@ export default function AdminPage() {
                       onChange={(e) => updateRequestStatus(r.id, e.target.value)}
                       className="border border-[#d3e2df] rounded-lg px-2.5 py-1.5 bg-[#f3f7f6]"
                     >
-                      <option value="new">Новая</option>
-                      <option value="in_progress">В работе</option>
-                      <option value="matched">Подобран</option>
-                      <option value="completed">Завершена</option>
-                      <option value="cancelled">Отменена</option>
+                      <option value="new">{text.new}</option>
+                      <option value="in_progress">{text.in_progress}</option>
+                      <option value="matched">{text.matched}</option>
+                      <option value="completed">{text.completed}</option>
+                      <option value="cancelled">{text.cancelled}</option>
                     </select>
                   </td>
                 </tr>

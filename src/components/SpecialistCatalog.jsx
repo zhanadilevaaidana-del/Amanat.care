@@ -3,8 +3,12 @@
 import { useState, useMemo } from 'react';
 import Link from 'next/link';
 import CareRequestModal from './CareRequestModal';
+import SiteSections from './SiteSections';
+import { useI18n } from './I18nProvider';
 
 export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
+  const { dictionary, locale } = useI18n();
+  const text = dictionary.catalog;
   const [specialty, setSpecialty] = useState('');
   const [city, setCity] = useState('');
   const [maxPrice, setMaxPrice] = useState('');
@@ -32,10 +36,10 @@ export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
     <div className="max-w-6xl mx-auto px-4">
       <section className="py-10 md:py-14">
         <h1 className="text-3xl md:text-5xl font-bold tracking-tight max-w-2xl leading-tight mb-3">
-          Надёжная забота о ваших близких начинается здесь
+          {text.title}
         </h1>
         <p className="text-[#58727a] text-lg max-w-xl mb-6">
-          Проверенные сиделки, медсёстры и медицинские компаньоны. Документы и сертификаты проверены до первого знакомства.
+          {text.intro}
         </p>
 
         <div className="bg-white border border-[#d3e2df] p-3 rounded-2xl grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
@@ -44,10 +48,10 @@ export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
             onChange={(e) => setSpecialty(e.target.value)}
             className="border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3 py-2.5 text-sm"
           >
-            <option value="">Любой специалист</option>
-            <option value="Сиделка">Сиделка</option>
-            <option value="Медсестра">Медсестра</option>
-            <option value="Медкомпаньон">Медкомпаньон</option>
+            <option value="">{text.anySpecialty}</option>
+            {Object.entries(dictionary.common.specialties).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
           </select>
 
           <select
@@ -55,16 +59,16 @@ export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
             onChange={(e) => setCity(e.target.value)}
             className="border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3 py-2.5 text-sm"
           >
-            <option value="">Любой город</option>
-            <option value="Алматы">Алматы</option>
-            <option value="Астана">Астана</option>
-            <option value="Шымкент">Шымкент</option>
+            <option value="">{dictionary.common.anyCity}</option>
+            {Object.entries(dictionary.common.cities).map(([value, label]) => (
+              <option key={value} value={value}>{label}</option>
+            ))}
           </select>
 
           <input
             type="number"
             min="0"
-            placeholder="Макс. цена (₸/час)"
+            placeholder={text.maxPrice}
             value={maxPrice}
             onChange={(e) => setMaxPrice(e.target.value)}
             className="border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3 py-2.5 text-sm"
@@ -73,14 +77,14 @@ export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
           <input
             type="number"
             min="0"
-            placeholder="Опыт от (лет)"
+            placeholder={text.minExperience}
             value={minExp}
             onChange={(e) => setMinExp(e.target.value)}
             className="border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3 py-2.5 text-sm"
           />
 
           <input
-            placeholder="Имя или навык"
+            placeholder={text.nameOrSkill}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="border border-[#d3e2df] bg-[#f3f7f6] rounded-xl px-3 py-2.5 text-sm"
@@ -89,26 +93,26 @@ export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
 
         <div className="flex flex-wrap items-center justify-between gap-4 mt-4">
           <div className="flex flex-wrap gap-5 text-sm text-[#58727a]">
-            <span><b className="text-[#1f7a6d]">✓</b> Проверка документов</span>
-            <span><b className="text-[#1f7a6d]">✓</b> Справка об отсутствии судимости</span>
-            <span><b className="text-[#1f7a6d]">✓</b> Реальные отзывы семей</span>
+            <span><b className="text-[#1f7a6d]">✓</b> {text.documentCheck}</span>
+            <span><b className="text-[#1f7a6d]">✓</b> {text.criminalCheck}</span>
+            <span><b className="text-[#1f7a6d]">✓</b> {text.familyReviews}</span>
           </div>
           <button
             onClick={() => { setSelectedSpecialist(null); setModalOpen(true); }}
             className="px-5 py-2.5 rounded-full bg-[#1f7a6d] hover:bg-[#16594f] text-white text-sm font-medium cursor-pointer"
           >
-            Оставить общую заявку на подбор
+            {text.generalRequest}
           </button>
         </div>
       </section>
 
       <section className="pb-12">
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-2xl font-bold">Проверенные специалисты ({filtered.length})</h2>
+          <h2 className="text-2xl font-bold">{text.verifiedSpecialists} ({filtered.length})</h2>
         </div>
 
         <div className="flex gap-2 flex-wrap mb-5">
-          {['', 'Сиделка', 'Медсестра', 'Медкомпаньон'].map((item) => (
+          {['', ...Object.keys(dictionary.common.specialties)].map((item) => (
             <button
               key={item || 'all'}
               onClick={() => setSpecialty(item)}
@@ -118,26 +122,26 @@ export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
                   : 'bg-white border-[#d3e2df] text-[#12313a]'
               }`}
             >
-              {item || 'Все'}
+              {item ? dictionary.common.specialties[item] : text.all}
             </button>
           ))}
         </div>
 
         {filtered.length === 0 ? (
           <div className="bg-white border border-dashed border-[#d3e2df] rounded-2xl p-8 text-center text-[#58727a]">
-            По выбранным параметрам специалистов пока нет.{' '}
+            {text.noResults}{' '}
             <button
               onClick={() => { setSelectedSpecialist(null); setModalOpen(true); }}
               className="text-[#1f7a6d] font-bold underline cursor-pointer"
             >
-              Оставьте заявку
+              {text.leaveRequest}
             </button>
-            , и мы подберём специалиста вручную.
+            {text.manualMatch}
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {filtered.map((s) => {
-              const name = s.profiles?.full_name || 'Специалист';
+              const name = s.profiles?.full_name || text.specialist;
               const initials = name.split(' ').map((part) => part[0]).join('').slice(0, 2);
 
               return (
@@ -155,13 +159,13 @@ export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
                     <div>
                       <div className="font-bold">{name}</div>
                       <div className="text-xs text-[#58727a]">
-                        {s.specialty} · {s.city} · опыт {s.experience_years} лет
+                        {dictionary.common.specialties[s.specialty] || s.specialty} · {dictionary.common.cities[s.city] || s.city} · {text.experience} {s.experience_years} {text.years}
                       </div>
                     </div>
                   </div>
 
                   <div className="text-xs font-medium text-[#1f7a6d]">
-                    ✓ Документы и справка проверены
+                    ✓ {text.verifiedDocs}
                   </div>
 
                   <div className="flex flex-wrap gap-1.5">
@@ -182,23 +186,23 @@ export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
                       <span className="text-[#58727a]">({s.reviews_count})</span>
                     </div>
                     <div className="font-bold">
-                      {s.hourly_rate.toLocaleString('ru-RU')} ₸
-                      <span className="text-xs font-normal text-[#58727a]">/час</span>
+                      {s.hourly_rate.toLocaleString(locale === 'kz' ? 'kk-KZ' : locale === 'en' ? 'en-US' : 'ru-RU')} ₸
+                      <span className="text-xs font-normal text-[#58727a]">{text.hour}</span>
                     </div>
                   </div>
 
                   <div className="grid grid-cols-2 gap-2 pt-1">
                     <Link
-                      href={`/specialists/${s.id}`}
+                      href={`/${locale}/specialists/${s.id}`}
                       className="text-center py-2 rounded-full border border-[#1f7a6d] text-[#1f7a6d] text-sm font-medium hover:bg-[#e1efec] transition"
                     >
-                      Профиль
+                      {text.profile}
                     </Link>
                     <button
                       onClick={() => { setSelectedSpecialist(s); setModalOpen(true); }}
                       className="py-2 rounded-full bg-[#1f7a6d] text-white text-sm font-medium hover:bg-[#16594f] transition cursor-pointer"
                     >
-                      Заявка
+                      {text.request}
                     </button>
                   </div>
                 </article>
@@ -214,6 +218,7 @@ export default function SpecialistCatalog({ initialSpecialists, currentUser }) {
         specialist={selectedSpecialist}
         currentUser={currentUser}
       />
+      <SiteSections />
     </div>
   );
 }

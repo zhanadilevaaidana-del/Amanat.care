@@ -16,3 +16,7 @@ body {
   background-color: var(--bg);
   color: var(--ink);
 }
+
+html {
+  scroll-behavior: smooth;
+}

@@ -3,12 +3,10 @@
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 
-const GREETING =
-  'Здравствуйте! Я помогу подобрать сиделку, медсестру или медкомпаньона. Расскажите, кому нужен уход и что для него важно?';
-
-export default function AiChat() {
+export default function AiChat({ locale, dictionary }) {
+  const text = dictionary.chat;
   const [open, setOpen] = useState(false);
-  const [messages, setMessages] = useState([{ role: 'assistant', content: GREETING, specialists: [] }]);
+  const [messages, setMessages] = useState([{ role: 'assistant', content: text.greeting, specialists: [] }]);
   const [input, setInput] = useState('');
   const [loading, setLoading] = useState(false);
   const endRef = useRef(null);
@@ -30,7 +28,10 @@ export default function AiChat() {
     try {
       const res = await fetch('/api/chat', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: {
+          'Content-Type': 'application/json',
+          'x-amanat-locale': locale,
+        },
         body: JSON.stringify({
           messages: next.map((m) => ({ role: m.role, content: m.content })),
         }),
@@ -38,7 +39,7 @@ export default function AiChat() {
       const data = await res.json();
       setMessages([...next, { role: 'assistant', content: data.reply, specialists: data.specialists || [] }]);
     } catch {
-      setMessages([...next, { role: 'assistant', content: 'Нет связи. Попробуйте ещё раз.', specialists: [] }]);
+      setMessages([...next, { role: 'assistant', content: text.noConnection, specialists: [] }]);
     }
     setLoading(false);
   }
@@ -50,7 +51,7 @@ export default function AiChat() {
           onClick={() => setOpen(true)}
           className="fixed bottom-5 right-5 z-40 px-5 py-3 rounded-full bg-[#1f7a6d] text-white font-medium shadow-lg hover:bg-[#16594f] cursor-pointer"
         >
-          💬 AI-подбор
+          {text.button}
         </button>
       )}
 
@@ -58,13 +59,13 @@ export default function AiChat() {
         <div className="fixed bottom-5 right-5 z-50 w-[calc(100vw-2.5rem)] max-w-sm h-[32rem] max-h-[80vh] bg-white rounded-2xl shadow-2xl border border-[#d3e2df] flex flex-col">
           <div className="flex items-center justify-between px-4 py-3 border-b border-[#d3e2df]">
             <div>
-              <div className="font-bold text-sm">AI-помощник Amanat.care</div>
-              <div className="text-xs text-[#58727a]">Подбор специалиста по уходу</div>
+              <div className="font-bold text-sm">{text.title}</div>
+              <div className="text-xs text-[#58727a]">{text.subtitle}</div>
             </div>
             <button
               onClick={() => setOpen(false)}
               className="text-2xl text-[#58727a] hover:text-[#12313a] cursor-pointer"
-              aria-label="Закрыть"
+              aria-label={dictionary.common.close}
             >
               ×
             </button>
@@ -83,22 +84,22 @@ export default function AiChat() {
                 {m.specialists?.map((s) => (
                   <Link
                     key={s.id}
-                    href={`/specialists/${s.id}`}
+                    href={`/${locale}/specialists/${s.id}`}
                     className="block w-[85%] bg-white border border-[#d3e2df] rounded-xl p-3 hover:border-[#1f7a6d]"
                   >
                     <div className="font-medium text-sm">{s.name}</div>
                     <div className="text-xs text-[#58727a]">
-                      {s.specialty} · {s.city} · стаж {s.experience_years} лет
+                      {dictionary.common.specialties[s.specialty] || s.specialty} · {dictionary.common.cities[s.city] || s.city} · {s.experience_years} {dictionary.catalog.years}
                     </div>
                     <div className="text-xs mt-1">
-                      {s.hourly_rate} ₸/час · ★ {s.rating}
+                      {s.hourly_rate} ₸{dictionary.catalog.hour} · ★ {s.rating}
                     </div>
-                    <div className="text-xs text-[#1f7a6d] mt-1">Открыть анкету →</div>
+                    <div className="text-xs text-[#1f7a6d] mt-1">{text.openProfile}</div>
                   </Link>
                 ))}
               </div>
             ))}
-            {loading && <div className="text-xs text-[#58727a]">Печатает…</div>}
+            {loading && <div className="text-xs text-[#58727a]">{text.typing}</div>}
             <div ref={endRef} />
           </div>
 
@@ -106,7 +107,7 @@ export default function AiChat() {
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Напишите сообщение…"
+              placeholder={text.placeholder}
               maxLength={500}
               className="flex-1 border border-[#d3e2df] bg-[#f3f7f6] rounded-full px-4 py-2 text-sm outline-none"
             />
@@ -119,7 +120,7 @@ export default function AiChat() {
             </button>
           </form>
           <div className="px-3 pb-2 text-[10px] text-[#58727a] text-center">
-            AI не заменяет врача. В экстренных случаях звоните 103 или 112.
+            {text.disclaimer}
           </div>
         </div>
       )}
