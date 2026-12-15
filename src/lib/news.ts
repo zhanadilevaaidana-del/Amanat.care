@@ -6,7 +6,6 @@ type LocalizedParagraphs = Record<Locale, string[]>;
 export type NewsPost = {
   slug: string;
   date: string;
-  sortDate: string;
   title: LocalizedText;
   description: LocalizedText;
   content: LocalizedParagraphs;
@@ -30,8 +29,7 @@ export const NEWS_UI: Record<
 export const NEWS: NewsPost[] = [
   {
     slug: 'site-and-care-request-launch',
-    date: '01.12.2026',
-    sortDate: '2026-12-01',
+    date: '2026-12-01',
     title: {
       ru: 'Запуск сайта и формы заявки',
       en: 'Website and care request form launch',
@@ -69,8 +67,7 @@ export const NEWS: NewsPost[] = [
   },
   {
     slug: 'figma-interface-prototype',
-    date: 'Октябрь 2026',
-    sortDate: '2026-10-01',
+    date: '2026-10-19',
     title: {
       ru: 'Прототип интерфейса в Figma',
       en: 'Interface prototype in Figma',
@@ -111,8 +108,7 @@ export const NEWS: NewsPost[] = [
   },
   {
     slug: 'pitch-and-client-presentation',
-    date: 'ДД.ММ.2026',
-    sortDate: '2026-09-01',
+    date: '2026-10-26',
     title: {
       ru: 'Питч-дек и презентация проекта',
       en: 'Pitch deck and project presentation',
@@ -150,8 +146,7 @@ export const NEWS: NewsPost[] = [
   },
   {
     slug: 'project-team-video',
-    date: 'ДД.ММ.2026',
-    sortDate: '2026-08-01',
+    date: '2026-11-09',
     title: {
       ru: 'Видео команды о проекте',
       en: 'Team video about the project',
@@ -189,8 +184,7 @@ export const NEWS: NewsPost[] = [
   },
   {
     slug: 'potential-client-interviews',
-    date: 'ДД.ММ.2026',
-    sortDate: '2026-07-01',
+    date: '2026-10-05',
     title: {
       ru: 'Интервью с потенциальными клиентами',
       en: 'Potential client interviews',
@@ -231,8 +225,7 @@ export const NEWS: NewsPost[] = [
   },
   {
     slug: 'market-research-and-client-path',
-    date: 'ДД.ММ.2026',
-    sortDate: '2026-06-01',
+    date: '2026-09-21',
     title: {
       ru: 'Исследование рынка и путь клиента',
       en: 'Market research and customer journey',
@@ -273,8 +266,7 @@ export const NEWS: NewsPost[] = [
   },
   {
     slug: 'amanat-care-idea',
-    date: 'ДД.ММ.2026',
-    sortDate: '2026-05-01',
+    date: '2026-09-07',
     title: {
       ru: 'Рождение идеи Amanat.care',
       en: 'The birth of the Amanat.care idea',
@@ -314,6 +306,29 @@ export const NEWS: NewsPost[] = [
     },
   },
 ];
+
+const RU_MONTHS = [
+  'января', 'февраля', 'марта', 'апреля', 'мая', 'июня',
+  'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря',
+];
+
+const EN_MONTHS = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+
+const KZ_MONTHS = [
+  'қаңтар', 'ақпан', 'наурыз', 'сәуір', 'мамыр', 'маусым',
+  'шілде', 'тамыз', 'қыркүйек', 'қазан', 'қараша', 'желтоқсан',
+];
+
+export function formatNewsDate(date: string, locale: Locale) {
+  const [year, month, day] = date.split('-').map(Number);
+
+  if (locale === 'en') return `${EN_MONTHS[month - 1]} ${day}, ${year}`;
+  if (locale === 'kz') return `${year} жылғы ${day} ${KZ_MONTHS[month - 1]}`;
+  return `${day} ${RU_MONTHS[month - 1]} ${year}`;
+}
 
 export function getNewsPost(slug: string) {
   return NEWS.find((post) => post.slug === slug);

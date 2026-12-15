@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, localeTags, locales } from '@/lib/i18n';
 import { VIDEO_URL } from '@/lib/config';
-import { getNewsPost, NEWS, NEWS_UI } from '@/lib/news';
+import { formatNewsDate, getNewsPost, NEWS, NEWS_UI } from '@/lib/news';
 
 export const dynamic = 'force-static';
 
@@ -59,7 +59,9 @@ export default async function NewsDetailPage({ params }) {
       >
         ← {ui.back}
       </Link>
-      <time className="block text-sm text-[#58727a] mb-3">{post.date}</time>
+      <time dateTime={post.date} className="block text-sm text-[#58727a] mb-3">
+        {formatNewsDate(post.date, lang)}
+      </time>
       <h1 className="text-3xl md:text-4xl font-bold mb-5">{post.title[lang]}</h1>
       <div className="space-y-4 text-base text-[#58727a] leading-relaxed">
         {post.content[lang].map((paragraph) => (

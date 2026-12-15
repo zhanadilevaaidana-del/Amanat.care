@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { isLocale, localeTags, locales } from '@/lib/i18n';
-import { NEWS, NEWS_UI } from '@/lib/news';
+import { formatNewsDate, NEWS, NEWS_UI } from '@/lib/news';
 
 export const dynamic = 'force-static';
 
@@ -32,7 +32,7 @@ export default async function NewsPage({ params }) {
   if (!isLocale(lang)) notFound();
 
   const ui = NEWS_UI[lang];
-  const posts = [...NEWS].sort((a, b) => b.sortDate.localeCompare(a.sortDate));
+  const posts = [...NEWS].sort((a, b) => b.date.localeCompare(a.date));
 
   return (
     <div className="max-w-6xl mx-auto px-4 py-10 md:py-14">
@@ -43,7 +43,9 @@ export default async function NewsPage({ params }) {
             key={post.slug}
             className="bg-white border border-[#d3e2df] rounded-2xl p-5 flex flex-col"
           >
-            <time className="text-xs text-[#58727a]">{post.date}</time>
+            <time dateTime={post.date} className="text-xs text-[#58727a]">
+              {formatNewsDate(post.date, lang)}
+            </time>
             <h2 className="text-xl font-bold mt-2 mb-3">{post.title[lang]}</h2>
             <p className="text-sm text-[#58727a] leading-relaxed flex-1">{post.description[lang]}</p>
             <Link
