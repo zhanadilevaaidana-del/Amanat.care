@@ -1,24 +1,7 @@
-import { createClient } from '@/lib/supabase/server';
-import SpecialistCatalog from '@/components/SpecialistCatalog';
+import { redirect } from 'next/navigation';
+import { DEFAULT_LOCALE } from '@/lib/locales';
 
-export const dynamic = 'force-dynamic';
-
-export default async function HomePage() {
-  const supabase = await createClient();
-
-  const [{ data: { user } }, { data: specialists }] = await Promise.all([
-    supabase.auth.getUser(),
-    supabase
-      .from('specialists')
-      .select('*, profiles(full_name)')
-      .eq('verification_status', 'approved')
-      .order('rating_avg', { ascending: false }),
-  ]);
-
-  return (
-    <SpecialistCatalog
-      initialSpecialists={specialists || []}
-      currentUser={user}
-    />
-  );
+// Обычно / перенаправляет middleware (с учётом cookie и Accept-Language); это запасной вариант.
+export default function RootPage() {
+  redirect(`/${DEFAULT_LOCALE}`);
 }
